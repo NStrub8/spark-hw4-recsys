@@ -7538,21 +7538,17 @@ a.anchor-link {
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
-
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyspark.sql</span><span class="w"> </span><span class="kn">import</span> <span class="n">SparkSession</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyspark.sql</span><span class="w"> </span><span class="kn">import</span> <span class="n">functions</span> <span class="k">as</span> <span class="n">F</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyspark.sql.window</span><span class="w"> </span><span class="kn">import</span> <span class="n">Window</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyspark.ml.recommendation</span><span class="w"> </span><span class="kn">import</span> <span class="n">ALS</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyspark.ml.evaluation</span><span class="w"> </span><span class="kn">import</span> <span class="n">RegressionEvaluator</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyspark.ml.tuning</span><span class="w"> </span><span class="kn">import</span> <span class="n">CrossValidator</span><span class="p">,</span> <span class="n">ParamGridBuilder</span>
-
-<span class="c1"># Параметры запуска</span>
-<span class="n">DATA_PATH</span>      <span class="o">=</span> <span class="s2">"ml-latest-small"</span>   <span class="c1"># или "ml-latest" для полного набора</span>
+<span class="n">DATA_PATH</span>      <span class="o">=</span> <span class="s2">"ml-latest-small"</span>
 <span class="n">SEED</span>           <span class="o">=</span> <span class="mi">42</span>
-<span class="n">VARIANT_GENRES</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Animation"</span><span class="p">,</span> <span class="s2">"Romance"</span><span class="p">,</span> <span class="s2">"Documentary"</span><span class="p">]</span>  <span class="c1"># Задание 1, вариант 1</span>
-<span class="n">TOPK_NEIGHBORS</span> <span class="o">=</span> <span class="mi">30</span>                  <span class="c1"># число соседей для item-based CF</span>
-<span class="n">MIN_RATINGS</span>    <span class="o">=</span> <span class="mi">10</span>                  <span class="c1"># порог "больше 10 рейтингов"</span>
-
+<span class="n">VARIANT_GENRES</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Animation"</span><span class="p">,</span> <span class="s2">"Romance"</span><span class="p">,</span> <span class="s2">"Documentary"</span><span class="p">]</span>
+<span class="n">TOPK_NEIGHBORS</span> <span class="o">=</span> <span class="mi">30</span>
+<span class="n">MIN_RATINGS</span>    <span class="o">=</span> <span class="mi">10</span>
 <span class="n">spark</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">SparkSession</span><span class="o">.</span><span class="n">builder</span>
     <span class="o">.</span><span class="n">appName</span><span class="p">(</span><span class="s2">"HW4_RecSys"</span><span class="p">)</span>
@@ -7579,7 +7575,6 @@ a.anchor-link {
     <span class="n">spark</span><span class="o">.</span><span class="n">read</span><span class="o">.</span><span class="n">csv</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">DATA_PATH</span><span class="si">}</span><span class="s2">/ratings.csv"</span><span class="p">,</span> <span class="n">header</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">inferSchema</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s2">"userId"</span><span class="p">,</span> <span class="s2">"movieId"</span><span class="p">,</span> <span class="s2">"rating"</span><span class="p">)</span>
 <span class="p">)</span>
-
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Датасет: </span><span class="si">{</span><span class="n">DATA_PATH</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Фильмов:   </span><span class="si">{</span><span class="n">movies</span><span class="o">.</span><span class="n">count</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Рейтингов: </span><span class="si">{</span><span class="n">ratings</span><span class="o">.</span><span class="n">count</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
@@ -7657,8 +7652,7 @@ only showing top 5 rows
 <div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Разворачиваем жанры: один фильм -&gt; несколько строк (по жанру)</span>
-<span class="n">movies_genres</span> <span class="o">=</span> <span class="n">movies</span><span class="o">.</span><span class="n">withColumn</span><span class="p">(</span><span class="s2">"genre"</span><span class="p">,</span> <span class="n">F</span><span class="o">.</span><span class="n">explode</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"genres"</span><span class="p">),</span> <span class="s2">"</span><span class="se">\\</span><span class="s2">|"</span><span class="p">)))</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">movies_genres</span> <span class="o">=</span> <span class="n">movies</span><span class="o">.</span><span class="n">withColumn</span><span class="p">(</span><span class="s2">"genre"</span><span class="p">,</span> <span class="n">F</span><span class="o">.</span><span class="n">explode</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"genres"</span><span class="p">),</span> <span class="s2">"</span><span class="se">\\</span><span class="s2">|"</span><span class="p">)))</span>
 <span class="n">movies_genres</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s2">"movieId"</span><span class="p">,</span> <span class="s2">"title"</span><span class="p">,</span> <span class="s2">"genre"</span><span class="p">)</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="n">truncate</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -7781,12 +7775,9 @@ only showing top 8 rows
     <span class="n">F</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">"*"</span><span class="p">)</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">"num_ratings"</span><span class="p">),</span>
     <span class="n">F</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">avg</span><span class="p">(</span><span class="s2">"rating"</span><span class="p">),</span> <span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">"avg_rating"</span><span class="p">),</span>
 <span class="p">)</span>
-
 <span class="n">mg</span> <span class="o">=</span> <span class="n">movies_genres</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">movie_stats</span><span class="p">,</span> <span class="s2">"movieId"</span><span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">(</span>
     <span class="s2">"movieId"</span><span class="p">,</span> <span class="s2">"title"</span><span class="p">,</span> <span class="s2">"genre"</span><span class="p">,</span> <span class="s2">"num_ratings"</span><span class="p">,</span> <span class="s2">"avg_rating"</span>
 <span class="p">)</span><span class="o">.</span><span class="n">cache</span><span class="p">()</span>
-
-
 <span class="k">def</span><span class="w"> </span><span class="nf">show_per_genre</span><span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="n">order_col</span><span class="p">,</span> <span class="n">ascending</span><span class="p">,</span> <span class="n">min_ratings</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">title</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">VARIANT_GENRES</span><span class="p">:</span>
@@ -7860,13 +7851,7 @@ only showing top 8 rows
 +-------+---------------------------+-----------+----------+
 only showing top 10 rows
 --- Жанр: Romance ---
-</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>+-------+---------------------------+-----------+----------+
++-------+---------------------------+-----------+----------+
 |movieId|title                      |num_ratings|avg_rating|
 +-------+---------------------------+-----------+----------+
 |356    |Forrest Gump (1994)        |329        |4.164     |
@@ -7888,20 +7873,20 @@ only showing top 10 rows
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>+-------+-------------------------------------------------------+-----------+----------+
-|movieId|title                                                  |num_ratings|avg_rating|
-+-------+-------------------------------------------------------+-----------+----------+
-|5669   |Bowling for Columbine (2002)                           |58         |3.776     |
-|8464   |Super Size Me (2004)                                   |50         |3.51      |
-|8622   |Fahrenheit 9/11 (2004)                                 |37         |3.486     |
-|2064   |Roger &amp; Me (1989)                                      |31         |3.839     |
-|246    |Hoop Dreams (1994)                                     |29         |4.293     |
-|34072  |March of the Penguins (Marche de l'empereur, La) (2005)|18         |3.556     |
-|162    |Crumb (1994)                                           |17         |4.206     |
-|5785   |Jackass: The Movie (2002)                              |17         |3.5       |
-|53894  |Sicko (2007)                                           |14         |3.714     |
-|77455  |Exit Through the Gift Shop (2010)                      |13         |4.038     |
-+-------+-------------------------------------------------------+-----------+----------+
+<pre>+-------+--------------------------------------------------------------------------+-----------+----------+
+|movieId|title                                                                     |num_ratings|avg_rating|
++-------+--------------------------------------------------------------------------+-----------+----------+
+|5669   |Bowling for Columbine (2002)                                              |58         |3.776     |
+|8464   |Super Size Me (2004)                                                      |50         |3.51      |
+|8622   |Fahrenheit 9/11 (2004)                                                    |37         |3.486     |
+|2064   |Roger &amp; Me (1989)                                                         |31         |3.839     |
+|246    |Hoop Dreams (1994)                                                        |29         |4.293     |
+|34072  |March of the Penguins (Marche de l'empereur, La) (2005)                   |18         |3.556     |
+|5785   |Jackass: The Movie (2002)                                                 |17         |3.5       |
+|162    |Crumb (1994)                                                              |17         |4.206     |
+|53894  |Sicko (2007)                                                              |14         |3.714     |
+|7156   |Fog of War: Eleven Lessons from the Life of Robert S. McNamara, The (2003)|13         |4.308     |
++-------+--------------------------------------------------------------------------+-----------+----------+
 only showing top 10 rows
 </pre>
 </div>
@@ -7952,59 +7937,53 @@ only showing top 10 rows
 |movieId|title                                 |num_ratings|avg_rating|
 +-------+--------------------------------------+-----------+----------+
 |8965   |Polar Express, The (2004)             |11         |3.136     |
-|49274  |Happy Feet (2006)                     |11         |2.682     |
+|55442  |Persepolis (2007)                     |11         |4.182     |
 |52435  |How the Grinch Stole Christmas! (1966)|11         |3.591     |
+|49274  |Happy Feet (2006)                     |11         |2.682     |
+|97225  |Hotel Transylvania (2012)             |11         |3.409     |
 |65261  |Ponyo (Gake no ue no Ponyo) (2008)    |11         |4.0       |
 |631    |All Dogs Go to Heaven 2 (1996)        |11         |3.182     |
-|55442  |Persepolis (2007)                     |11         |4.182     |
-|709    |Oliver &amp; Company (1988)               |11         |3.091     |
-|97225  |Hotel Transylvania (2012)             |11         |3.409     |
 |52287  |Meet the Robinsons (2007)             |11         |3.545     |
-|90746  |Adventures of Tintin, The (2011)      |12         |3.5       |
+|709    |Oliver &amp; Company (1988)               |11         |3.091     |
+|98243  |Rise of the Guardians (2012)          |12         |3.792     |
 +-------+--------------------------------------+-----------+----------+
 only showing top 10 rows
 --- Жанр: Romance ---
-</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>+-------+---------------------------------------------------+-----------+----------+
++-------+---------------------------------------------------+-----------+----------+
 |movieId|title                                              |num_ratings|avg_rating|
 +-------+---------------------------------------------------+-----------+----------+
-|1944   |From Here to Eternity (1953)                       |11         |3.955     |
-|8623   |Roxanne (1987)                                     |11         |3.273     |
-|54190  |Across the Universe (2007)                         |11         |4.045     |
-|2822   |Medicine Man (1992)                                |11         |3.136     |
-|48082  |Science of Sleep, The (La science des rêves) (2006)|11         |3.864     |
-|381    |When a Man Loves a Woman (1994)                    |11         |3.818     |
-|54004  |I Now Pronounce You Chuck and Larry (2007)         |11         |3.455     |
-|631    |All Dogs Go to Heaven 2 (1996)                     |11         |3.182     |
 |5693   |Saturday Night Fever (1977)                        |11         |3.318     |
-|3259   |Far and Away (1992)                                |11         |3.136     |
+|1944   |From Here to Eternity (1953)                       |11         |3.955     |
+|31433  |Wedding Date, The (2005)                           |11         |3.136     |
+|89904  |The Artist (2011)                                  |11         |4.045     |
+|27808  |Spanglish (2004)                                   |11         |3.364     |
+|76293  |Date Night (2010)                                  |11         |3.318     |
+|48082  |Science of Sleep, The (La science des rêves) (2006)|11         |3.864     |
+|5812   |Far from Heaven (2002)                             |11         |3.864     |
+|8623   |Roxanne (1987)                                     |11         |3.273     |
+|1735   |Great Expectations (1998)                          |11         |3.318     |
 +-------+---------------------------------------------------+-----------+----------+
 only showing top 10 rows
---- Жанр: Documentary ---
 </pre>
 </div>
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>+-------+--------------------------------------------------------------------------+-----------+----------+
+<pre>--- Жанр: Documentary ---
++-------+--------------------------------------------------------------------------+-----------+----------+
 |movieId|title                                                                     |num_ratings|avg_rating|
 +-------+--------------------------------------------------------------------------+-----------+----------+
 |1189   |Thin Blue Line, The (1988)                                                |11         |4.0       |
 |1289   |Koyaanisqatsi (a.k.a. Koyaanisqatsi: Life Out of Balance) (1983)          |11         |3.864     |
-|80906  |Inside Job (2010)                                                         |12         |4.292     |
 |54881  |King of Kong, The (2007)                                                  |12         |3.917     |
+|80906  |Inside Job (2010)                                                         |12         |4.292     |
 |7156   |Fog of War: Eleven Lessons from the Life of Robert S. McNamara, The (2003)|13         |4.308     |
-|6331   |Spellbound (2002)                                                         |13         |3.923     |
 |77455  |Exit Through the Gift Shop (2010)                                         |13         |4.038     |
 |45950  |Inconvenient Truth, An (2006)                                             |13         |3.577     |
+|6331   |Spellbound (2002)                                                         |13         |3.923     |
 |53894  |Sicko (2007)                                                              |14         |3.714     |
-|162    |Crumb (1994)                                                              |17         |4.206     |
+|5785   |Jackass: The Movie (2002)                                                 |17         |3.5       |
 +-------+--------------------------------------------------------------------------+-----------+----------+
 only showing top 10 rows
 </pre>
@@ -8066,15 +8045,15 @@ only showing top 10 rows
 |1223   |Grand Day Out with Wallace and Gromit, A (1989)       |28         |4.089     |
 |72226  |Fantastic Mr. Fox (2009)                              |18         |4.083     |
 +-------+------------------------------------------------------+-----------+----------+
-only showing top 10 rows
---- Жанр: Romance ---
-</pre>
+only showing top 10 rows</pre>
 </div>
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>+-------+---------------------------------------------+-----------+----------+
+<pre>
+--- Жанр: Romance ---
++-------+---------------------------------------------+-----------+----------+
 |movieId|title                                        |num_ratings|avg_rating|
 +-------+---------------------------------------------+-----------+----------+
 |951    |His Girl Friday (1940)                       |14         |4.393     |
@@ -8089,7 +8068,13 @@ only showing top 10 rows
 |933    |To Catch a Thief (1955)                      |23         |4.217     |
 +-------+---------------------------------------------+-----------+----------+
 only showing top 10 rows
---- Жанр: Documentary ---
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>--- Жанр: Documentary ---
 +-------+--------------------------------------------------------------------------+-----------+----------+
 |movieId|title                                                                     |num_ratings|avg_rating|
 +-------+--------------------------------------------------------------------------+-----------+----------+
@@ -8166,7 +8151,13 @@ only showing top 10 rows
 +-------+--------------------------------------+-----------+----------+
 only showing top 10 rows
 --- Жанр: Romance ---
-+-------+------------------------------+-----------+----------+
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>+-------+------------------------------+-----------+----------+
 |movieId|title                         |num_ratings|avg_rating|
 +-------+------------------------------+-----------+----------+
 |1556   |Speed 2: Cruise Control (1997)|19         |1.605     |
@@ -8175,20 +8166,20 @@ only showing top 10 rows
 |502    |Next Karate Kid, The (1994)   |15         |2.367     |
 |4247   |Joe Dirt (2001)               |21         |2.381     |
 |4621   |Look Who's Talking (1989)     |18         |2.389     |
-|63992  |Twilight (2008)               |22         |2.409     |
-|3824   |Autumn in New York (2000)     |11         |2.409     |
 |59725  |Sex and the City (2008)       |11         |2.409     |
+|3824   |Autumn in New York (2000)     |11         |2.409     |
+|63992  |Twilight (2008)               |22         |2.409     |
 |4153   |Down to Earth (2001)          |12         |2.417     |
 +-------+------------------------------+-----------+----------+
 only showing top 10 rows
+--- Жанр: Documentary ---
 </pre>
 </div>
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>--- Жанр: Documentary ---
-+-------+----------------------------------------------------------------+-----------+----------+
+<pre>+-------+----------------------------------------------------------------+-----------+----------+
 |movieId|title                                                           |num_ratings|avg_rating|
 +-------+----------------------------------------------------------------+-----------+----------+
 |8622   |Fahrenheit 9/11 (2004)                                          |37         |3.486     |
@@ -8243,10 +8234,8 @@ only showing top 10 rows
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">train_init</span><span class="p">,</span> <span class="n">test</span> <span class="o">=</span> <span class="n">ratings</span><span class="o">.</span><span class="n">randomSplit</span><span class="p">([</span><span class="mf">0.8</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">],</span> <span class="n">seed</span><span class="o">=</span><span class="n">SEED</span><span class="p">)</span>
 <span class="n">train_init</span><span class="o">.</span><span class="n">cache</span><span class="p">();</span> <span class="n">test</span><span class="o">.</span><span class="n">cache</span><span class="p">()</span>
-
 <span class="n">mean_rating</span> <span class="o">=</span> <span class="n">train_init</span><span class="o">.</span><span class="n">agg</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">avg</span><span class="p">(</span><span class="s2">"rating"</span><span class="p">))</span><span class="o">.</span><span class="n">first</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Среднее значение рейтинга на train: </span><span class="si">{</span><span class="n">mean_rating</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-
 <span class="n">evaluator</span> <span class="o">=</span> <span class="n">RegressionEvaluator</span><span class="p">(</span><span class="n">metricName</span><span class="o">=</span><span class="s2">"rmse"</span><span class="p">,</span> <span class="n">labelCol</span><span class="o">=</span><span class="s2">"rating"</span><span class="p">,</span>
                                 <span class="n">predictionCol</span><span class="o">=</span><span class="s2">"prediction"</span><span class="p">)</span>
 <span class="n">baseline_pred</span> <span class="o">=</span> <span class="n">test</span><span class="o">.</span><span class="n">withColumn</span><span class="p">(</span><span class="s2">"prediction"</span><span class="p">,</span> <span class="n">F</span><span class="o">.</span><span class="n">lit</span><span class="p">(</span><span class="n">mean_rating</span><span class="p">))</span>
@@ -8296,12 +8285,9 @@ only showing top 10 rows
 <div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Норма вектора рейтингов каждого фильма: sqrt(sum_u r_ui^2)</span>
-<span class="n">norms</span> <span class="o">=</span> <span class="n">train_init</span><span class="o">.</span><span class="n">groupBy</span><span class="p">(</span><span class="s2">"movieId"</span><span class="p">)</span><span class="o">.</span><span class="n">agg</span><span class="p">(</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">norms</span> <span class="o">=</span> <span class="n">train_init</span><span class="o">.</span><span class="n">groupBy</span><span class="p">(</span><span class="s2">"movieId"</span><span class="p">)</span><span class="o">.</span><span class="n">agg</span><span class="p">(</span>
     <span class="n">F</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"rating"</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">))</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">"norm"</span><span class="p">)</span>
 <span class="p">)</span>
-
-<span class="c1"># Скалярное произведение по парам фильмов, оценённых одним пользователем (i &lt; j)</span>
 <span class="n">a</span> <span class="o">=</span> <span class="n">train_init</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">"a"</span><span class="p">)</span>
 <span class="n">b</span> <span class="o">=</span> <span class="n">train_init</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">"b"</span><span class="p">)</span>
 <span class="n">pairs</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
@@ -8311,7 +8297,6 @@ only showing top 10 rows
 <span class="n">dot</span> <span class="o">=</span> <span class="n">pairs</span><span class="o">.</span><span class="n">groupBy</span><span class="p">(</span>
     <span class="n">F</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"a.movieId"</span><span class="p">)</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">"i"</span><span class="p">),</span> <span class="n">F</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"b.movieId"</span><span class="p">)</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">"j"</span><span class="p">)</span>
 <span class="p">)</span><span class="o">.</span><span class="n">agg</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"a.rating"</span><span class="p">)</span> <span class="o">*</span> <span class="n">F</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"b.rating"</span><span class="p">))</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">"dot"</span><span class="p">))</span>
-
 <span class="n">ni</span> <span class="o">=</span> <span class="n">norms</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">"ni"</span><span class="p">);</span> <span class="n">nj</span> <span class="o">=</span> <span class="n">norms</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">"nj"</span><span class="p">)</span>
 <span class="n">sim</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">dot</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">ni</span><span class="p">,</span> <span class="n">F</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"i"</span><span class="p">)</span> <span class="o">==</span> <span class="n">F</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"ni.movieId"</span><span class="p">))</span>
@@ -8319,8 +8304,6 @@ only showing top 10 rows
        <span class="o">.</span><span class="n">withColumn</span><span class="p">(</span><span class="s2">"sim"</span><span class="p">,</span> <span class="n">F</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"dot"</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"ni.norm"</span><span class="p">)</span> <span class="o">*</span> <span class="n">F</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"nj.norm"</span><span class="p">)))</span>
        <span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s2">"i"</span><span class="p">,</span> <span class="s2">"j"</span><span class="p">,</span> <span class="s2">"sim"</span><span class="p">)</span>
 <span class="p">)</span>
-
-<span class="c1"># Симметризуем матрицу схожести</span>
 <span class="n">sim_sym</span> <span class="o">=</span> <span class="n">sim</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"i"</span><span class="p">)</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">"item_i"</span><span class="p">),</span> <span class="n">F</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"j"</span><span class="p">)</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">"item_j"</span><span class="p">),</span> <span class="s2">"sim"</span><span class="p">)</span><span class="o">.</span><span class="n">union</span><span class="p">(</span>
     <span class="n">sim</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"j"</span><span class="p">)</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">"item_i"</span><span class="p">),</span> <span class="n">F</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"i"</span><span class="p">)</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">"item_j"</span><span class="p">),</span> <span class="s2">"sim"</span><span class="p">)</span>
 <span class="p">)</span><span class="o">.</span><span class="n">cache</span><span class="p">()</span>
@@ -8381,31 +8364,23 @@ only showing top 5 rows
     <span class="n">F</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"movieId"</span><span class="p">)</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">"item_i"</span><span class="p">),</span>
     <span class="n">F</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"rating"</span><span class="p">)</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">"actual"</span><span class="p">),</span>
 <span class="p">)</span>
-
-<span class="c1"># Для каждой пары (u, item_i) берём похожие фильмы item_j, которые пользователь оценил</span>
 <span class="n">joined</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">test_pairs</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">sim_sym</span><span class="p">,</span> <span class="s2">"item_i"</span><span class="p">)</span>
     <span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">user_train</span><span class="p">,</span> <span class="p">[</span><span class="s2">"u"</span><span class="p">,</span> <span class="s2">"item_j"</span><span class="p">])</span>
 <span class="p">)</span>
-
-<span class="c1"># Оставляем TOPK ближайших соседей по |sim|</span>
 <span class="n">w</span> <span class="o">=</span> <span class="n">Window</span><span class="o">.</span><span class="n">partitionBy</span><span class="p">(</span><span class="s2">"u"</span><span class="p">,</span> <span class="s2">"item_i"</span><span class="p">)</span><span class="o">.</span><span class="n">orderBy</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">desc</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"sim"</span><span class="p">))))</span>
 <span class="n">joined_topk</span> <span class="o">=</span> <span class="n">joined</span><span class="o">.</span><span class="n">withColumn</span><span class="p">(</span><span class="s2">"rank"</span><span class="p">,</span> <span class="n">F</span><span class="o">.</span><span class="n">row_number</span><span class="p">()</span><span class="o">.</span><span class="n">over</span><span class="p">(</span><span class="n">w</span><span class="p">))</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span>
     <span class="n">F</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"rank"</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">TOPK_NEIGHBORS</span>
 <span class="p">)</span>
-
 <span class="n">pred</span> <span class="o">=</span> <span class="n">joined_topk</span><span class="o">.</span><span class="n">groupBy</span><span class="p">(</span><span class="s2">"u"</span><span class="p">,</span> <span class="s2">"item_i"</span><span class="p">,</span> <span class="s2">"actual"</span><span class="p">)</span><span class="o">.</span><span class="n">agg</span><span class="p">(</span>
     <span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"sim"</span><span class="p">)</span> <span class="o">*</span> <span class="n">F</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"r"</span><span class="p">))</span> <span class="o">/</span> <span class="n">F</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"sim"</span><span class="p">))))</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">"pred"</span><span class="p">)</span>
 <span class="p">)</span>
-
-<span class="c1"># Где соседей нет -&gt; среднее; ограничиваем диапазон [0.5, 5.0]</span>
 <span class="n">final</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">test_pairs</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">pred</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s2">"u"</span><span class="p">,</span> <span class="s2">"item_i"</span><span class="p">,</span> <span class="s2">"pred"</span><span class="p">),</span> <span class="p">[</span><span class="s2">"u"</span><span class="p">,</span> <span class="s2">"item_i"</span><span class="p">],</span> <span class="s2">"left"</span><span class="p">)</span>
     <span class="o">.</span><span class="n">withColumn</span><span class="p">(</span><span class="s2">"prediction"</span><span class="p">,</span> <span class="n">F</span><span class="o">.</span><span class="n">coalesce</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"pred"</span><span class="p">),</span> <span class="n">F</span><span class="o">.</span><span class="n">lit</span><span class="p">(</span><span class="n">mean_rating</span><span class="p">)))</span>
     <span class="o">.</span><span class="n">withColumn</span><span class="p">(</span><span class="s2">"prediction"</span><span class="p">,</span> <span class="n">F</span><span class="o">.</span><span class="n">least</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">lit</span><span class="p">(</span><span class="mf">5.0</span><span class="p">),</span> <span class="n">F</span><span class="o">.</span><span class="n">greatest</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">lit</span><span class="p">(</span><span class="mf">0.5</span><span class="p">),</span> <span class="n">F</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"prediction"</span><span class="p">))))</span>
     <span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"actual"</span><span class="p">)</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">"rating"</span><span class="p">),</span> <span class="s2">"prediction"</span><span class="p">)</span>
 <span class="p">)</span>
-
 <span class="n">cf_rmse</span> <span class="o">=</span> <span class="n">evaluator</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">final</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"RMSE item-based CF (top-</span><span class="si">{</span><span class="n">TOPK_NEIGHBORS</span><span class="si">}</span><span class="s2"> соседей): </span><span class="si">{</span><span class="n">cf_rmse</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
@@ -8455,19 +8430,16 @@ only showing top 5 rows
     <span class="n">userCol</span><span class="o">=</span><span class="s2">"userId"</span><span class="p">,</span> <span class="n">itemCol</span><span class="o">=</span><span class="s2">"movieId"</span><span class="p">,</span> <span class="n">ratingCol</span><span class="o">=</span><span class="s2">"rating"</span><span class="p">,</span>
     <span class="n">coldStartStrategy</span><span class="o">=</span><span class="s2">"drop"</span><span class="p">,</span> <span class="n">nonnegative</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
 <span class="p">)</span>
-
 <span class="n">param_grid</span> <span class="o">=</span> <span class="p">(</span>
     <span class="n">ParamGridBuilder</span><span class="p">()</span>
     <span class="o">.</span><span class="n">addGrid</span><span class="p">(</span><span class="n">als</span><span class="o">.</span><span class="n">rank</span><span class="p">,</span> <span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">15</span><span class="p">])</span>
     <span class="o">.</span><span class="n">addGrid</span><span class="p">(</span><span class="n">als</span><span class="o">.</span><span class="n">regParam</span><span class="p">,</span> <span class="p">[</span><span class="mf">0.001</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">])</span>
     <span class="o">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">)</span>
-
 <span class="n">cv</span> <span class="o">=</span> <span class="n">CrossValidator</span><span class="p">(</span>
     <span class="n">estimator</span><span class="o">=</span><span class="n">als</span><span class="p">,</span> <span class="n">estimatorParamMaps</span><span class="o">=</span><span class="n">param_grid</span><span class="p">,</span> <span class="n">evaluator</span><span class="o">=</span><span class="n">evaluator</span><span class="p">,</span>
     <span class="n">numFolds</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">SEED</span><span class="p">,</span> <span class="n">parallelism</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
 <span class="p">)</span>
-
 <span class="n">cv_model</span> <span class="o">=</span> <span class="n">cv</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">train_init</span><span class="p">)</span>
 <span class="n">best_model</span> <span class="o">=</span> <span class="n">cv_model</span><span class="o">.</span><span class="n">bestModel</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Лучшие параметры: rank = </span><span class="si">{</span><span class="n">best_model</span><span class="o">.</span><span class="n">rank</span><span class="si">}</span><span class="s2">, "</span>
@@ -8501,7 +8473,6 @@ only showing top 5 rows
 <div class="highlight hl-ipython3"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"Средний RMSE по фолдам для каждой комбинации (rank, regParam):"</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">params</span><span class="p">,</span> <span class="n">metric</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">param_grid</span><span class="p">,</span> <span class="n">cv_model</span><span class="o">.</span><span class="n">avgMetrics</span><span class="p">):</span>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"    rank=</span><span class="si">{</span><span class="n">params</span><span class="p">[</span><span class="n">als</span><span class="o">.</span><span class="n">rank</span><span class="p">]</span><span class="si">:</span><span class="s2">&lt;3</span><span class="si">}</span><span class="s2"> regParam=</span><span class="si">{</span><span class="n">params</span><span class="p">[</span><span class="n">als</span><span class="o">.</span><span class="n">regParam</span><span class="p">]</span><span class="si">:</span><span class="s2">&lt;7</span><span class="si">}</span><span class="s2"> -&gt; avg RMSE = </span><span class="si">{</span><span class="n">metric</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-
 <span class="n">als_pred</span> <span class="o">=</span> <span class="n">best_model</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="n">test</span><span class="p">)</span>
 <span class="n">als_rmse</span> <span class="o">=</span> <span class="n">evaluator</span><span class="o">.</span><span class="n">evaluate</span><span class="p">(</span><span class="n">als_pred</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">RMSE лучшей ALS-модели на тесте: </span><span class="si">{</span><span class="n">als_rmse</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
@@ -8518,19 +8489,19 @@ only showing top 5 rows
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>Средний RMSE по фолдам для каждой комбинации (rank, regParam):
-    rank=5   regParam=0.001   -&gt; avg RMSE = 1.2182
-    rank=5   regParam=0.01    -&gt; avg RMSE = 1.0166
-    rank=5   regParam=0.1     -&gt; avg RMSE = 0.9082
+    rank=5   regParam=0.001   -&gt; avg RMSE = 1.1326
+    rank=5   regParam=0.01    -&gt; avg RMSE = 1.0211
+    rank=5   regParam=0.1     -&gt; avg RMSE = 0.9070
     rank=5   regParam=1.0     -&gt; avg RMSE = 1.3248
     rank=5   regParam=10.0    -&gt; avg RMSE = 3.6672
-    rank=10  regParam=0.001   -&gt; avg RMSE = 1.3647
-    rank=10  regParam=0.01    -&gt; avg RMSE = 1.0786
-    rank=10  regParam=0.1     -&gt; avg RMSE = 0.9091
+    rank=10  regParam=0.001   -&gt; avg RMSE = 1.3031
+    rank=10  regParam=0.01    -&gt; avg RMSE = 1.0803
+    rank=10  regParam=0.1     -&gt; avg RMSE = 0.9085
     rank=10  regParam=1.0     -&gt; avg RMSE = 1.3248
     rank=10  regParam=10.0    -&gt; avg RMSE = 3.6672
-    rank=15  regParam=0.001   -&gt; avg RMSE = 1.2911
-    rank=15  regParam=0.01    -&gt; avg RMSE = 1.1124
-    rank=15  regParam=0.1     -&gt; avg RMSE = 0.9090
+    rank=15  regParam=0.001   -&gt; avg RMSE = 1.3530
+    rank=15  regParam=0.01    -&gt; avg RMSE = 1.1129
+    rank=15  regParam=0.1     -&gt; avg RMSE = 0.9073
     rank=15  regParam=1.0     -&gt; avg RMSE = 1.3248
     rank=15  regParam=10.0    -&gt; avg RMSE = 3.6672
 </pre>
@@ -8540,7 +8511,7 @@ only showing top 5 rows
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>
-RMSE лучшей ALS-модели на тесте: 0.8768
+RMSE лучшей ALS-модели на тесте: 0.8738
 </pre>
 </div>
 </div>
@@ -8578,15 +8549,15 @@ RMSE лучшей ALS-модели на тесте: 0.8768
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>+------+--------------------------------------------------------------------------------------------------+
-|userId|recommendations                                                                                   |
-+------+--------------------------------------------------------------------------------------------------+
-|1     |[{26171, 6.266723}, {96004, 6.018956}, {3379, 6.018956}, {33649, 5.864374}, {8235, 5.8325977}]    |
-|2     |[{26171, 5.851717}, {5075, 5.2579484}, {32892, 5.171632}, {67618, 4.9874654}, {171, 4.932966}]    |
-|3     |[{183897, 5.3146696}, {4082, 5.0879583}, {74754, 5.0767317}, {6835, 4.9039955}, {5746, 4.9039955}]|
-|4     |[{26326, 5.273053}, {6380, 5.2016163}, {25947, 5.1719027}, {4146, 5.1691985}, {85774, 5.123825}]  |
-|5     |[{26326, 4.970029}, {8477, 4.9679937}, {25771, 4.956313}, {25947, 4.951621}, {6732, 4.9165983}]   |
-+------+--------------------------------------------------------------------------------------------------+
+<pre>+------+-----------------------------------------------------------------------------------------------+
+|userId|recommendations                                                                                |
++------+-----------------------------------------------------------------------------------------------+
+|1     |[{96004, 6.062029}, {3379, 6.062029}, {3925, 5.999132}, {60943, 5.8778315}, {59018, 5.8778315}]|
+|2     |[{67618, 5.1035624}, {33649, 5.089793}, {7121, 5.0598}, {5075, 5.027262}, {96004, 4.9922357}]  |
+|3     |[{6835, 4.848596}, {5746, 4.848596}, {5181, 4.7812004}, {4518, 4.6872272}, {142422, 4.619967}] |
+|4     |[{25825, 5.5725927}, {25850, 5.447061}, {7579, 5.18896}, {2693, 5.169238}, {6380, 5.159222}]   |
+|5     |[{89904, 5.4167037}, {8235, 5.172735}, {6201, 5.172735}, {96004, 5.1238494}, {3379, 5.1238494}]|
++------+-----------------------------------------------------------------------------------------------+
 only showing top 5 rows
 </pre>
 </div>
@@ -8637,7 +8608,7 @@ only showing top 5 rows
 <pre>RMSE на тестовом подмножестве:
   Базовый (среднее):               1.0504
   Item-based коллаб. фильтрация:    0.8796
-  ALS (факторизация матрицы):      0.8768
+  ALS (факторизация матрицы):      0.8738
 
 Вывод: ALS даёт меньший RMSE, чем item-based CF — факторизация матрицы
 лучше обобщает скрытые предпочтения и точнее предсказывает рейтинги.
