@@ -1,0 +1,14 @@
+# Датасеты MovieLens (скачиваются отдельно по ссылкам из задания)
+ml-latest-small/
+ml-latest/
+*.zip
+
+# Логи прогонов
+*.log
+
+# Служебное Spark/Python
+.ipynb_checkpoints/
+__pycache__/
+spark-warehouse/
+metastore_db/
+derby.log
